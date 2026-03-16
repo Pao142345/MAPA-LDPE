@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa LDPE Global — Impacto conflicto Israel–Irán</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#f5f4f0;padding:24px;color:#2c2c2a}
+h1{font-size:18px;font-weight:500;margin-bottom:4px;color:#2c2c2a}
+.subtitle{font-size:13px;color:#5f5e5a;margin-bottom:16px}
+#app{width:100%;max-width:1000px;margin:0 auto}
+#map-wrap{position:relative;width:100%;background:#f1efe8;border-radius:12px;overflow:hidden;border:0.5px solid #d3d1c7}
+#world-map{width:100%;display:block}
+.pin{cursor:pointer;transition:transform .15s}
+.pin:hover{transform:scale(1.25)}
+.pin circle.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3;r:18}50%{opacity:.7;r:22}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:10px 14px;border-top:0.5px solid #d3d1c7;background:#fff}
+.leg{display:flex;align-items:center;gap:6px;font-size:11px;color:#5f5e5a}
+.leg-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.alert{background:#fcebeb;border-left:3px solid #e24b4a;border-radius:0 8px 8px 0;padding:8px 12px;font-size:11px;color:#791f1f;line-height:1.55;margin-bottom:8px}
+.detail-panel{background:#fff;border:0.5px solid #d3d1c7;border-radius:12px;padding:14px 16px;margin-top:8px;min-height:80px}
+.detail-panel h3{font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dp-card{background:#f1efe8;border-radius:8px;padding:8px 10px}
+.dp-label{font-size:10px;color:#888780;margin-bottom:2px}
+.dp-val{font-size:12px;font-weight:500;color:#2c2c2a}
+.dp-impact{grid-column:1/-1;font-size:11px;color:#5f5e5a;line-height:1.6;margin-top:4px;padding-top:8px;border-top:0.5px solid #d3d1c7}
+.dp-hint{font-size:11px;color:#888780;text-align:center;padding:12px 0}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px}
+.badge-g{background:#e1f5ee;color:#085041}
+.badge-y{background:#faeeda;color:#633806}
+.badge-r{background:#fcebeb;color:#791f1f}
+.badge-cr{background:#f7c1c1;color:#501313}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Mapa global de productores LDPE</h1>
+  <p class="subtitle">Polietileno de baja densidad — Impacto del conflicto Israel–Irán en el suministro</p>
+
+  <div class="alert">Conflicto activo Israel–Irán (jun 2025) · Crudo Brent +10% · Estrecho de Ormuz bajo tensión · Fletes GNL x4</div>
+
+  <div id="map-wrap">
+    <svg id="world-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+
+      <rect width="1000" height="500" fill="#C8DCF0" opacity=".35"/>
+
+      <path fill="#C8DCA8" opacity=".7" stroke="#8FAA78" stroke-width="0.4"
+        d="M120,60 L230,55 L255,75 L265,110 L260,150 L248,195 L230,240 L210,285 L190,320 L168,345 L148,360 L130,345 L112,320 L100,280 L88,240 L80,190 L78,145 L85,105 L100,75 Z"/>
+      <path fill="#C8DCA8" opacity=".65" stroke="#8FAA78" stroke-width="0.4"
+        d="M170,355 L200,345 L215,360 L215,400 L205,440 L190,465 L170,470 L150,455 L140,420 L145,385 Z"/>
+      <path fill="#C8DCA8" opacity=".65" stroke="#8FAA78" stroke-width="0.4"
+        d="M185,285 L225,275 L250,290 L265,330 L270,380 L260,420 L240,455 L215,460 L190,445 L170,410 L162,370 L165,325 Z"/>
+      <path fill="#C8DCA8" opacity=".7" stroke="#8FAA78" stroke-width="0.4"
+        d="M400,45 L470,40 L500,55 L510,80 L505,115 L490,140 L470,155 L445,158 L420,150 L405,130 L398,100 L396,70 Z"/>
+      <path fill="#C8DCA8" opacity=".65" stroke="#8FAA78" stroke-width="0.4"
+        d="M410,140 L455,130 L490,140 L510,160 L520,200 L515,255 L505,305 L490,355 L465,385 L440,395 L415,385 L395,355 L380,305 L378,250 L382,195 L392,160 Z"/>
+      <path fill="#C8DCA8" opacity=".7" stroke="#8FAA78" stroke-width="0.4"
+        d="M465,155 L565,145 L600,160 L610,185 L605,215 L585,235 L560,245 L530,240 L505,230 L490,210 L488,185 Z"/>
+      <path fill="#F7C1C1" opacity=".55" stroke="#E24B4A" stroke-width="0.6" stroke-dasharray="3,2"
+        d="M558,150 L620,142 L658,160 L665,185 L655,210 L635,225 L610,232 L585,228 L562,215 L555,192 Z"/>
+      <path fill="#C8DCA8" opacity=".65" stroke="#8FAA78" stroke-width="0.4"
+        d="M615,90 L750,80 L790,92 L805,120 L800,155 L780,180 L750,195 L715,200 L685,192 L658,175 L645,150 L648,118 Z"/>
+      <path fill="#C8DCA8" opacity=".65" stroke="#8FAA78" stroke-width="0.4"
+        d="M750,82 L860,75 L900,90 L915,120 L908,158 L885,178 L855,188 L820,185 L790,170 L770,150 L765,120 Z"/>
+      <path fill="#C8DCA8" opacity=".6" stroke="#8FAA78" stroke-width="0.4"
+        d="M660,200 L705,195 L740,208 L750,245 L740,285 L715,308 L685,315 L658,302 L642,272 L638,238 Z"/>
+      <path fill="#C8DCA8" opacity=".6" stroke="#8FAA78" stroke-width="0.4"
+        d="M795,195 L860,188 L898,205 L910,240 L895,275 L865,290 L830,288 L800,272 L785,245 L786,218 Z"/>
+      <path fill="#C8DCA8" opacity=".55" stroke="#8FAA78" stroke-width="0.4"
+        d="M800,310 L890,302 L930,320 L938,365 L920,405 L888,422 L848,425 L812,408 L792,375 L790,340 Z"/>
+      <path fill="#C8DCA8" opacity=".6" stroke="#8FAA78" stroke-width="0.4"
+        d="M450,42 L615,35 L755,38 L800,55 L790,82 L750,80 L615,90 L565,145 L505,115 L470,40 Z"/>
+
+      <ellipse cx="612" cy="198" rx="28" ry="14" fill="#E24B4A" opacity=".2"/>
+      <ellipse cx="612" cy="198" rx="28" ry="14" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="4,2"/>
+      <text font-size="8" fill="#A32D2D" text-anchor="middle" x="612" y="202" font-weight="500">Ormuz</text>
+
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <path d="M612,196 Q570,230 490,258 Q420,280 320,275 Q230,270 170,258" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="6,3" opacity=".5" marker-end="url(#arr)"/>
+      <path d="M612,196 Q660,215 720,220 Q790,225 870,218" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="6,3" opacity=".5" marker-end="url(#arr)"/>
+      <text font-size="8" fill="#A32D2D" x="390" y="268" opacity=".75" font-style="italic">ruta suministro</text>
+      <text font-size="8" fill="#A32D2D" x="740" y="212" opacity=".75" font-style="italic">ruta suministro</text>
+
+      <g class="pin" onclick="select('usa')" transform="translate(168,210)">
+        <circle r="20" fill="#378ADD" opacity=".15"/>
+        <circle r="13" fill="#378ADD" stroke="#0C447C" stroke-width="1.2"/>
+        <text font-size="8" fill="white" text-anchor="middle" y="-2" font-weight="500">EE.UU.</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="8">4.5 Mt</text>
+      </g>
+      <g class="pin" onclick="select('europa')" transform="translate(448,105)">
+        <circle r="19" fill="#1D9E75" opacity=".15"/>
+        <circle r="12" fill="#1D9E75" stroke="#085041" stroke-width="1.2"/>
+        <text font-size="8" fill="white" text-anchor="middle" y="-2" font-weight="500">Europa</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="8">3.8 Mt</text>
+      </g>
+      <g class="pin" onclick="select('golfo')" transform="translate(588,185)">
+        <circle r="16" fill="#BA7517" opacity=".2"/>
+        <circle r="12" fill="#BA7517" stroke="#412402" stroke-width="1.5"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-2" font-weight="500">Golfo P.</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="8">6 Mt</text>
+        <text font-size="11" fill="#E24B4A" x="10" y="-8" font-weight="500">!</text>
+      </g>
+      <g class="pin" onclick="select('iran')" transform="translate(628,168)">
+        <circle class="pulse" cx="0" cy="0" fill="#E24B4A" opacity=".2"/>
+        <circle r="11" fill="#E24B4A" stroke="#501313" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-1" font-weight="500">Irán</text>
+        <text font-size="8" fill="white" text-anchor="middle" y="9">NPC</text>
+      </g>
+      <g class="pin" onclick="select('rusia')" transform="translate(620,60)">
+        <circle r="11" fill="#888780" stroke="#444441" stroke-width="1"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-1">Rusia</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="9">SIBUR</text>
+      </g>
+      <g class="pin" onclick="select('china')" transform="translate(775,138)">
+        <circle r="22" fill="#D85A30" opacity=".15"/>
+        <circle r="15" fill="#D85A30" stroke="#4A1B0C" stroke-width="1.2"/>
+        <text font-size="8" fill="white" text-anchor="middle" y="-3" font-weight="500">China</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="8">9 Mt</text>
+      </g>
+      <g class="pin" onclick="select('coreajp')" transform="translate(860,115)">
+        <circle r="13" fill="#D4537E" opacity=".15"/>
+        <circle r="11" fill="#D4537E" stroke="#4B1528" stroke-width="1.2"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-1">Corea/JP</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="9">2.5 Mt</text>
+        <text font-size="11" fill="#E24B4A" x="10" y="-6" font-weight="500">!</text>
+      </g>
+      <g class="pin" onclick="select('india')" transform="translate(685,248)">
+        <circle r="12" fill="#534AB7" stroke="#26215C" stroke-width="1.2"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-1">India</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="9">1.5 Mt</text>
+      </g>
+      <g class="pin" onclick="select('seasia')" transform="translate(818,252)">
+        <circle r="11" fill="#1D9E75" stroke="#04342C" stroke-width="1.2"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-1">SE Asia</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="9">2.2 Mt</text>
+      </g>
+      <g class="pin" onclick="select('brasil')" transform="translate(225,400)">
+        <circle r="11" fill="#1D9E75" stroke="#085041" stroke-width="1.2"/>
+        <text font-size="7" fill="white" text-anchor="middle" y="-1">Brasil</text>
+        <text font-size="7" fill="white" text-anchor="middle" y="9">Braskem</text>
+      </g>
+    </svg>
+
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:#378ADD"></div>América del Norte</div>
+      <div class="leg"><div class="leg-dot" style="background:#1D9E75"></div>Europa / LATAM / SE Asia</div>
+      <div class="leg"><div class="leg-dot" style="background:#BA7517;border:1.5px solid #412402"></div>Golfo Pérsico — zona de alerta</div>
+      <div class="leg"><div class="leg-dot" style="background:#E24B4A;border:2px dashed #791F1F"></div>Irán — disrupto</div>
+      <div class="leg"><div class="leg-dot" style="background:#D85A30"></div>China (47% demanda global)</div>
+      <div class="leg"><div class="leg-dot" style="background:#D4537E"></div>Corea / Japón — exposición alta</div>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail">
+    <div class="dp-hint">Haz clic en un productor en el mapa para ver el detalle</div>
+  </div>
+</div>
+
+<script>
+const D = {
+  usa:{name:"América del Norte",status:"g",statusLabel:"Estable",producers:"Dow, ExxonMobil, Chevron Phillips, LyondellBasell",capacity:"4.5 Mt/año",feedstock:"Etano de esquisto (bajo costo)",exposure:"Mínima — sin dependencia del Golfo",impact:"Pueden ganar cuota si Asia recorta. Costos de etano independientes del crudo."},
+  europa:{name:"Europa Occidental",status:"y",statusLabel:"Riesgo moderado",producers:"INEOS (UK), Borealis (AT), LyondellBasell (NL), BASF (DE)",capacity:"3.8 Mt/año",feedstock:"Nafta del Mar del Norte + GNL Qatar",exposure:"Media — gas TTF a máximos (41 €/MWh)",impact:"Alza de costos por nafta y gas. Dependencia parcial de GNL de Medio Oriente."},
+  golfo:{name:"Golfo Pérsico",status:"r",statusLabel:"Zona de conflicto",producers:"SABIC (Saudi Aramco), EQUATE (Kuwait), BOROUGE (Abu Dhabi)",capacity:"6 Mt/año (mix polietilenos)",feedstock:"Gas natural asociado y etano propio",exposure:"Alta — en zona de tensión activa",impact:"Seguros de carga disparados. Si Ormuz cierra, 20% del petróleo mundial se bloquea. Precios de resinas subirían de forma sostenida."},
+  iran:{name:"Irán — NPC",status:"cr",statusLabel:"DISRUPTO — conflicto activo",producers:"National Petrochemical Co. (estado)",capacity:"2 Mt/año (capacidad teórica)",feedstock:"Gas natural y condensados propios",exposure:"Crítica — ataques israelíes + sanciones 2025",impact:"Producción petroquímica gravemente afectada. China debe reemplazar 1.5 Mb/d de crudo iraní en mercado spot a US$115/barril."},
+  rusia:{name:"Rusia",status:"y",statusLabel:"Sanciones occidentales",producers:"SIBUR, Nizhnekamskneftekhim",capacity:"1.5 Mt/año",feedstock:"Gas natural propio (etano)",exposure:"Media — mercados occidentales cerrados",impact:"Sin exposición al conflicto Irán-Israel. Redirige producción a China y Asia Central."},
+  china:{name:"China",status:"y",statusLabel:"Atención — dependencia de nafta",producers:"Sinopec, PetroChina, CNOOC, Wanhua",capacity:"9 Mt/año (mayor productor)",feedstock:"Nafta importada + gas + carbón",exposure:"Alta — recibe 1.5 Mb/d de crudo iraní",impact:"Pérdida del crudo iraní fuerza compras spot a precios premium. Márgenes de cracking ya negativos a fin 2024. Concentra 47% de la demanda global."},
+  coreajp:{name:"Corea del Sur / Japón",status:"r",statusLabel:"Alta vulnerabilidad",producers:"LG Chem, Hanwha (KR) · Mitsui, Mitsubishi (JP)",capacity:"2.5 Mt/año combinado",feedstock:"Nafta 100% importada vía Ormuz",exposure:"Muy alta — nafta +15–20% desde ene 2025",impact:"Japón acumula reservas comprando crudo EE.UU. Tasas de utilización de plantas en baja. Trasladan costos a precios finales."},
+  india:{name:"India",status:"y",statusLabel:"Impacto medio",producers:"Reliance Industries, ONGC Petro",capacity:"1.5 Mt/año (en crecimiento)",feedstock:"Nafta + crudo Medio Oriente",exposure:"Media — demanda local creció +20% en 2024",impact:"Investiga antidumping contra LDPE chino. Diversifica hacia EE.UU. y Golfo. Costos de materia prima al alza."},
+  seasia:{name:"SE Asia",status:"r",statusLabel:"Exposición a rutas del Golfo",producers:"Petronas (MY), PTT/SCG (TH), Formosa (TW)",capacity:"2.2 Mt/año",feedstock:"Nafta importada del Golfo Pérsico",exposure:"Alta — plantas al 91% de utilización",impact:"Rutas marítimas encarecidas. Déficit global de LDPE convencional presiona precios regionales."},
+  brasil:{name:"Brasil / LATAM",status:"g",statusLabel:"Impacto indirecto",producers:"Braskem (principal LATAM)",capacity:"1.2 Mt/año",feedstock:"Nafta de Petrobras + etano",exposure:"Baja — productor regional",impact:"Colombia como importador neto de resinas verá costos incrementados. Alza global del crudo beneficia a exportadores de petróleo de la región."}
+};
+const bc = {g:'badge-g',y:'badge-y',r:'badge-r',cr:'badge-cr'};
+function select(id){
+  const d=D[id]; if(!d) return;
+  document.getElementById('detail').innerHTML=`<h3>${d.name} <span class="badge ${bc[d.status]}">${d.statusLabel}</span></h3><div class="dp-grid"><div class="dp-card"><div class="dp-label">Productores clave</div><div class="dp-val">${d.producers}</div></div><div class="dp-card"><div class="dp-label">Capacidad LDPE</div><div class="dp-val">${d.capacity}</div></div><div class="dp-card"><div class="dp-label">Materia prima</div><div class="dp-val">${d.feedstock}</div></div><div class="dp-card"><div class="dp-label">Exposición al conflicto</div><div class="dp-val">${d.exposure}</div></div><div class="dp-impact"><strong style="font-weight:500;color:#2c2c2a">Impacto en suministro:</strong> ${d.impact}</div></div>`;
+}
+</script>
+</body>
+</html>
